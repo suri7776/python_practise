@@ -216,6 +216,44 @@ print(language.index('t'))
 # returns value error if nort find\
 print(language.rindex('n',19))
 
+#isalnum()
+#checks alphanumeric character
+#remember all character should be alphanumeric
+#space - nnot alphanumeric
+language='thirtydaysofpython'
+print(language.isalnum()) #true
+language = 'thirtydays2019'
+print(language.isalnum()) #true
+language='thirty days of python 2019'
+print(language.isalnum()) #false
+
+#isalpha()
+#check if all strings are alphabet character
+language='thirtydaysofpython'
+print(language.isalpha()) #true
+language= 'thirthydays2019'
+print(language.isalpha()) #false
+
+#isdecimal()
+#check if characters are decimals
+language='thirtydayysofpython'
+print(language.isdecimal()) #false
+language='123'
+print(language.isdecimal()) #true
+language='\u00B2'
+print(language.isdecimal()) #false
+
+#isdigit()
+#check if all characters are numbers or some special unicode characters
+challenge='thirty'
+print(challenge.isdigit())
+challenge= '123'
+print(challenge.isdigit())
+challenge= '\u00B2'
+print(challenge.isdigit())
+
+
+
 
 
 
