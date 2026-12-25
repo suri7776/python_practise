@@ -1,0 +1,234 @@
+# =====================================================================
+# Practice Set 2 (Days 1-4): Solutions with explanations
+# Based on your own approach, with fixes. Read the WHY lines, then
+# write the key points in your notebook in your own words.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# P1. Product name in capitals + price with 18% GST, using an f-string
+# ---------------------------------------------------------------------
+product = input('Enter product: ')
+price = float(input('Enter price: '))      # float, not int: prices can have decimals (249.50)
+price_with_gst = price * 1.18              # adding 18% = multiplying by 1.18
+print(f"{product.upper()} costs Rs {price_with_gst:.2f} with GST")
+
+# WHAT IT DOES: 'wireless mouse', 599 -> WIRELESS MOUSE costs Rs 706.82 with GST
+# WHY:
+# - .upper() turns every letter into a capital.
+# - :.2f inside {} shows exactly 2 decimal places. Without it, floats can print
+#   ugly values like 706.8199999999999, because computers store decimals approximately.
+# - f-strings put variables and even expressions straight into the text.
+# NOTEBOOK: Money -> float + :.2f. Never int(input()) for prices.
+
+
+# ---------------------------------------------------------------------
+# P2. Seconds -> hours, minutes, seconds
+# ---------------------------------------------------------------------
+seconds = int(input('Enter seconds: '))
+hours = seconds // 3600            # 3600 seconds in an hour; // gives whole hours only
+remaining = seconds % 3600         # % gives what is LEFT after taking out the whole hours
+minutes = remaining // 60          # whole minutes in what is left
+secs = remaining % 60              # seconds left after taking out the minutes
+print(f"{seconds} seconds = {hours} hour(s), {minutes} minute(s), {secs} second(s)")
+
+# WHAT IT DOES: 3725 -> 3725 seconds = 1 hour(s), 2 minute(s), 5 second(s)
+# WHY:
+# - The pattern "// to take out the big unit, % to keep the rest" works for any
+#   unit conversion: minutes->hours, paise->rupees, days->weeks.
+# - Your version was correct. Only change: no need for seconds_rem = minutes_rem,
+#   just use the remainder directly.
+# NOTEBOOK: // = how many whole units, % = what is left over.
+
+
+# ---------------------------------------------------------------------
+# P3. First half | second half of a word (extra letter goes to second half)
+# ---------------------------------------------------------------------
+word = input('Enter a word: ')
+
+# Your version (works):
+word_length = len(word)
+if word_length % 2 == 0:
+    print(word[0:int(word_length / 2)], "|", word[int(word_length / 2):])
+else:
+    print(word[0:int((word_length - 1) / 2)], "|", word[int((word_length - 1) / 2):])
+
+# Shorter version (same result for every word):
+half = len(word) // 2
+print(word[:half], "|", word[half:])
+
+# WHAT IT DOES: python -> pyt | hon, chair -> ch | air
+# WHY:
+# - Slice positions must be ints. / ALWAYS gives a float (6 / 2 = 3.0), so
+#   word[0:3.0] crashes. That's why you needed int().
+# - // gives an int AND rounds down, so for odd lengths (5 // 2 = 2) the extra
+#   letter automatically lands in the second half. No if/else needed.
+# NOTEBOOK: / -> float, // -> int. Use // for slice positions.
+#           Before writing if/else, check if one formula covers both cases.
+
+
+# ---------------------------------------------------------------------
+# P4. Break a URL into its parts
+# ---------------------------------------------------------------------
+url = "https://www.amazon.in/products/laptop?id=4521"
+
+url_split = url.split('/')
+print(url_split)        # ['https:', '', 'www.amazon.in', 'products', 'laptop?id=4521']
+
+url_split_2 = url_split[4].split('?')
+print(url_split_2)      # ['laptop', 'id=4521']
+
+protocol = url_split[0].strip(':')            # 'https:' -> 'https'
+website = url_split[2]                        # index 1 is '' (empty, from the //)
+product_name = url_split_2[0]                 # 'laptop'
+product_id = int(url_split_2[1].split('=')[1])   # 'id=4521' -> ['id', '4521'] -> '4521' -> 4521
+
+print('Protocol:', protocol)
+print('Website:', website)
+print('Product:', product_name)
+print('Product ID:', product_id, type(product_id))   # 4521 <class 'int'>
+
+# WHY:
+# - split() takes ONE separator. For two different separators ('?' and '='),
+#   split in two steps.
+# - Printing the list after each split shows you which index you need.
+#   That's the best habit in this whole set.
+# - '//' in the URL creates an empty string '' at index 1, so the website is index 2.
+# - Convert to int BEFORE checking type(), otherwise you are checking the list.
+# - strip(':') is fine here: it removes ':' characters from the ends.
+# NOTEBOOK: split() = one separator only. Print after splitting to find indexes.
+
+
+# ---------------------------------------------------------------------
+# P5. Swap the first and last word of a sentence
+# ---------------------------------------------------------------------
+sentence = input("Enter a sentence: ")      # data makes better decisions
+
+words = sentence.split()                     # ['data', 'makes', 'better', 'decisions']
+words[0], words[-1] = words[-1], words[0]    # ['decisions', 'makes', 'better', 'data']
+result = " ".join(words)                     # 'decisions makes better data'
+print(result)
+
+# WHY:
+# - Strings are IMMUTABLE: sentence[0] = 'x' gives an error. Lists CAN be changed.
+# - So the pattern is: string -> split() -> list -> change it -> join() -> string.
+# - words[0] is the first item, words[-1] is the last, whatever the length.
+# - a, b = b, a swaps two values in one line. It works on list positions too.
+# NOTEBOOK: To change parts of a string: split, change the list, join.
+
+
+# ---------------------------------------------------------------------
+# P6. Predictions (you got all 9 right)
+# ---------------------------------------------------------------------
+print("abc" * 2 + "d")                        # abcabcd    -> * repeats, then + joins
+print("Hello"[1:4])                           # ell        -> index 1 up to (not including) 4
+print("Hello"[-3:])                           # llo        -> last 3 characters
+print(len("  hi  ".strip()))                  # 2          -> strip removes edge spaces, 'hi' has 2
+print("mississippi".count("ss"))              # 2          -> 'ss' appears twice
+print("mississippi".replace("ss", "S", 1))    # miSissippi -> 3rd argument = replace only the first 1
+print("A-B-C".split("-")[1])                  # B          -> ['A', 'B', 'C'], index 1
+print(int("7") + float("2.5"))                # 9.5        -> numbers, so + adds
+print(str(7) + str(2.5))                      # 72.5       -> strings, so + joins (it's '72.5', text)
+# NOTEBOOK: + on numbers adds, + on strings joins. replace(old, new, count).
+
+
+# ---------------------------------------------------------------------
+# P7. Leap year check (perfect)
+# ---------------------------------------------------------------------
+year = int(input('Enter year: '))
+print("Leap year:", (year % 4 == 0 and year % 100 != 0) or year % 400 == 0)
+
+# WHY:
+# - The rule has two parts joined by OR: (divisible by 4 AND not by 100) OR (divisible by 400).
+# - The brackets make Python check the AND part first. Without them, the meaning
+#   can change, so always bracket mixed and/or conditions.
+# - 2024 -> True, 1900 -> False (divisible by 100 but not 400), 2000 -> True.
+# NOTEBOOK: Mixing and/or? Use brackets to show which part goes together.
+
+
+# ---------------------------------------------------------------------
+# P8. 4-digit number: reversed, digit sum, first == last (two ways)
+# ---------------------------------------------------------------------
+
+# Way 1: string slicing (your version, with a safer variable name)
+number = input('Enter a 4-digit number: ')
+rev = number[::-1]                   # '2547' -> '7452'  ([::-1] reverses any string)
+print('Reversed:', int(rev))
+a, b, c, d = number                  # unpacking: each character goes to one variable
+print('Digit sum:', int(a) + int(b) + int(c) + int(d))
+print('First == last:', a == d)
+
+# Way 2: only // and %  (your digit extraction + the missing outputs)
+number = int(input('Enter a 4-digit number: '))
+a = number // 1000                   # 2547 // 1000 = 2   (thousands digit)
+a_rem = number % 1000                # 547
+b = a_rem // 100                     # 5   (hundreds digit)
+b_rem = a_rem % 100                  # 47
+c = b_rem // 10                      # 4   (tens digit)
+d = b_rem % 10                       # 7   (ones digit)
+
+reversed_number = d * 1000 + c * 100 + b * 10 + a    # 7*1000 + 4*100 + 5*10 + 2 = 7452
+print('Reversed:', reversed_number)
+print('Digit sum:', a + b + c + d)
+print('First == last:', a == d)
+
+# WHY:
+# - Don't name a variable 'reversed' or 'sum'. They are built-in Python functions,
+#   and your variable would replace them.
+# - Reversing with maths = put each digit back with the OPPOSITE place value.
+# - // and % on 10, 100, 1000 is how you pull digits apart. This comes up a lot in DSA.
+# - Note: 2540 reversed gives 452, because an int can't start with 0.
+# NOTEBOOK: Digits with maths: n % 10 = last digit, n // 10 = remove last digit.
+
+
+# ---------------------------------------------------------------------
+# P9. Username: 3 letters of first name + 3 of last name + last 2 digits of birth year
+# ---------------------------------------------------------------------
+first_name = input('Enter first name: ')
+last_name = input('Enter last name: ')
+birth_year = input('Enter birth year: ')       # keep as a STRING so we can slice it
+
+username = first_name[:3].lower() + last_name[:3].lower() + birth_year[-2:]
+print('Username:', username)
+print('Length:', len(username))
+
+# WHAT IT DOES: Suryansh, Jain, 2001 -> surjai01, length 8
+# WHY:
+# - [:3] = first 3 characters. [-2:] = last 2 characters.
+# - birth_year stays a string: int has no slicing, and int('01') would lose the 0.
+# - .lower() makes the username all lowercase, whatever the user typed.
+# NOTEBOOK: Only convert to int when you need maths. For slicing, keep it a string.
+
+
+# ---------------------------------------------------------------------
+# P10. Marks string -> aligned table + total + average
+# ---------------------------------------------------------------------
+marks = "Maths:87, Physics:92, Chemistry:78"
+
+subjects = marks.split(', ')          # ['Maths:87', 'Physics:92', 'Chemistry:78']
+s1, s2, s3 = subjects                 # unpack the three items
+
+name1, mark1 = s1.split(':')          # 'Maths', '87'
+name2, mark2 = s2.split(':')          # 'Physics', '92'
+name3, mark3 = s3.split(':')          # 'Chemistry', '78'
+
+mark1, mark2, mark3 = int(mark1), int(mark2), int(mark3)   # text -> numbers for maths
+
+print(f"{'Subject':<12} {'Marks'}")
+print(f"{name1:<12} {mark1}")
+print(f"{name2:<12} {mark2}")
+print(f"{name3:<12} {mark3}")
+
+total = mark1 + mark2 + mark3
+average = total / 3
+print(f"Total: {total}")
+print(f"Average: {average:.2f}")      # 257 / 3 = 85.666... -> 85.67
+
+# WHY:
+# - Split twice: first on ', ' to separate subjects, then on ':' to separate
+#   name and mark (same idea as P4).
+# - Values from split() are always STRINGS. Convert marks to int before adding.
+# - {name1:<12} left-aligns the text in a 12-character space, which lines up the table.
+# - Unpacking (s1, s2, s3 = subjects) gives each item its own name in one line.
+# - On Day 10 (loops) you'll do this for any number of subjects in 3 lines.
+# NOTEBOOK: split() always returns strings. Align with :<12 (left) or :>12 (right).
