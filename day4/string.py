@@ -246,11 +246,13 @@ print(language.isdecimal()) #false
 #isdigit()
 #check if all characters are numbers or some special unicode characters
 challenge='thirty'
-print(challenge.isdigit())
+print(challenge.isdigit()) #false
 challenge= '123'
-print(challenge.isdigit())
+print(challenge.isdigit())   #true
 challenge= '\u00B2'
-print(challenge.isdigit())
+print(challenge.isdigit()) #true
+
+
 
 
 
