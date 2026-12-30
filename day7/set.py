@@ -7,6 +7,7 @@
 # SYMMETRIC DIFFERENCE,SUBSET,SUPERSET,DISJOINT SET
 #sets {}
 
+
 #--------creating a set---------
 empty_set = set()
 st=set() #although set={.....} but we write set() because only curly brackets gives disctionary
@@ -204,5 +205,15 @@ print (st3) #set()
 str4=st2^st1
 print(str4) #item4 item1
 
+
+#----------joining sets ------
+
+#those sets that dosent have any common items are called DISJOINT SETS
+#ISDISJOINT()
+# IT is used to check whether sets joins or disjoint
+# syntax
+st1 = {'item1', 'item2', 'item3', 'item4'}
+st2 = {'item2', 'item3'}
+st2.isdisjoint(st1) # False
 
 
