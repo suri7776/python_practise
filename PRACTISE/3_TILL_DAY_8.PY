@@ -97,12 +97,17 @@ print(type((5,)), type((5))) # <class ' tuple'> <class 'int'>
 print({'a': 1, 'a': 2})   #{'a': 2}
 
 
+# P7.
+record = ('Rahul', 24, ('Indore', 'Madhya Pradesh'), ['Python', 'SQL'])
 #     Unpack it into name, age, city, state and skills (in ONE line if you can),
+age,city,state,skill= record[0],record[1],record[2][0],record[3]
+print(age,city,state,skill)
 #     add 'Excel' to his skills, then print:
+record=record[3].append('Excel')
+print(record)
 #     Rahul, 24, from Indore (Madhya Pradesh). Skills: Python, SQL, Excel
+print(record[0]+', from '+record[2][0]+' ('+record[2][1]+'). Skills: '+record[3][0]+', '+record[3][1]+', '+record[3][2])
 
-
-# P8. Ask the user for a sentence. Print its words sorted alphabetically
 #     (ignore capital letters), joined with ', ', and the number of words.
 #     Enter a sentence: Data helps Business make Better choices
 #     better, business, choices, data, helps, make
