@@ -78,25 +78,25 @@ print('Subjects:',list_values)
 #     Subjects: ['maths', 'physics', 'chemistry', 'english']
 
 
+
 # P6. Predict each output in a comment, then run. Explain any you got wrong.
-#     a = [1, 2, 3]
-#     b = a
-#     b.append(4)
-#     print(a)
-#     c = a.copy()
-#     c.append(5)
-#     print(a)
-#     print([3, 1, 2].sort())
-#     print(sorted([3, 1, 2]))
-#     print(len({1, 1, 2, 2, 3}))
-#     d = {'x': 1}
-#     print(d.get('y'), d.get('y', 0))
-#     print(type({}))
-#     print(type((5,)), type((5)))
-#     print({'a': 1, 'a': 2})
+a = [1, 2, 3]
+b = a #[1,2,3]
+b.append(4)  #[1,2,3,4]
+print(a)  #[1,2,3,4]
+c = a.copy()
+c.append(5)  #[1,2,3,4,5]
+print(a)    #[1,2,3,4]
+print([3, 1, 2].sort()) #NONE as it modifies the list
+print(sorted([3, 1, 2])) #[1,2,3]
+print(len({1, 1, 2, 2, 3})) #3
+d = {'x': 1}
+print(d.get('y'), d.get('y', 0)) # none 0
+print(type({})) #<class 'dict'>
+print(type((5,)), type((5))) # <class ' tuple'> <class 'int'>
+print({'a': 1, 'a': 2})   #{'a': 2}
 
 
-# P7. Given: record = ('Rahul', 24, ('Indore', 'Madhya Pradesh'), ['Python', 'SQL'])
 #     Unpack it into name, age, city, state and skills (in ONE line if you can),
 #     add 'Excel' to his skills, then print:
 #     Rahul, 24, from Indore (Madhya Pradesh). Skills: Python, SQL, Excel
