@@ -123,9 +123,11 @@ print('Words:', len(words))
 
 
 # P9. Given:
-#     inventory = {'apples': 50, 'bananas': 30, 'mangoes': 0}
-#     new_stock = {'bananas': 45, 'oranges': 25}
+inventory = {'apples': 50, 'bananas': 30, 'mangoes': 0}
+new_stock = {'bananas': 45, 'oranges': 25}
 #     - Update inventory with new_stock in one step
+inventory.update(new_stock)
+print(inventory)
 #     - Remove mangoes (out of stock) and print how many were removed
 #     - Print True/False: are there more than 40 bananas?
 #     - Print the item names as a sorted list
