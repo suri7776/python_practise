@@ -17,7 +17,13 @@ print(product['name'],'('+product['category']+'):','Rs',product['price'],'|','St
 
 # P2. Given: marks = [78, 92, 45, 88, 67, 99, 54]
 #     Remove the lowest and highest mark, then print the remaining marks
+marks = [78, 92, 45, 88, 67, 99, 54]
+marks.sort()
+marks.pop(0)
+marks.pop(-1)
+print('Remaining:',marks)
 #     (sorted) and their average rounded to 2 decimals.
+print('Average:',round(sum(marks)/len(marks),2))
 #     Remaining: [54, 67, 78, 88, 92]
 #     Average: 75.8
 
