@@ -51,6 +51,13 @@ print('is every sql student also a python student:',sql_class.issubset(python_cl
 #     Enter a word: Mississippi
 #     Unique letters: 4
 #     ['i', 'm', 'p', 's']
+x=input('Enter a word:')
+unique_letter=set(x.lower())
+print('the number of unique letters;',len(unique_letter))
+unique_letter=list(unique_letter)
+unique_letter.sort()
+print('the sorted list is:',unique_letter)
+
 
 
 # P5. Given:
