@@ -3,9 +3,17 @@
 
 # P1. Given: product = {'name': 'Laptop', 'price': 55000, 'stock': 12}
 #     Apply a 15% discount, reduce stock by 1 (one was sold),
-#     add a new key 'category' with value 'Electronics', then print:
-#     Laptop (Electronics): Rs 46,750.00 | Stock left: 11
+product = {'name': 'Laptop', 'price': 55000, 'stock': 12}
+product['price'] = product['price']*0.85
+product['stock'] = product['stock']-1
+print(product)
 
+
+#     add a new key 'category' with value 'Electronics', then print:
+product['category']='Electronics'
+print(product)
+#     Laptop (Electronics): Rs 46,750.00 | Stock left: 11
+print(product['name'],'('+product['category']+'):','Rs',product['price'],'|','Stock Left:', product['stock'])
 
 # P2. Given: marks = [78, 92, 45, 88, 67, 99, 54]
 #     Remove the lowest and highest mark, then print the remaining marks
