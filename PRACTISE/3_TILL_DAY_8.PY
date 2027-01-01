@@ -61,11 +61,18 @@ print('the sorted list is:',unique_letter)
 
 
 # P5. Given:
-#     student = {'name': 'Riya', 'marks': {'maths': 85, 'physics': 78, 'chemistry': 91}}
+student = {'name': 'Riya', 'marks': {'maths': 85, 'physics': 78, 'chemistry': 91}}
 #     - Add 'english': 88 to her marks
+student['marks']['English']=88
 #     - Change physics to 82
+student['marks']['physics'] = 82
 #     - Print her total marks and average (2 decimals)
-#     - Print the list of subjects
+print('total:',sum(student['marks'].values()))
+print('average:',round(sum(student['marks'].values())/len(student['marks'].values())))
+      #     - Print the list of subjects
+print('list of subjects:',student['marks'].values())
+list_values=list(student['marks'].keys())
+print('Subjects:',list_values)
 #     Total: 346
 #     Average: 86.5
 #     Subjects: ['maths', 'physics', 'chemistry', 'english']
