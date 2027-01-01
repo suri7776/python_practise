@@ -108,6 +108,14 @@ print(record)
 #     Rahul, 24, from Indore (Madhya Pradesh). Skills: Python, SQL, Excel
 print(record[0]+', from '+record[2][0]+' ('+record[2][1]+'). Skills: '+record[3][0]+', '+record[3][1]+', '+record[3][2])
 
+# P8. Ask the user for a sentence. Print its words sorted alphabetically]
+# P8. Ask the user for a sentence. Print its words sorted alphabetically]
+# P8. Ask the user for a sentence. Print its words sorted alphabetically]
+x=input('enter a sentence:')
+words=x.lower().split('')
+words.sort()
+print(words)
+print('Words:', len(words))
 #     (ignore capital letters), joined with ', ', and the number of words.
 #     Enter a sentence: Data helps Business make Better choices
 #     better, business, choices, data, helps, make
