@@ -28,15 +28,21 @@ print('Average:',round(sum(marks)/len(marks),2))
 #     Average: 75.8
 
 
-# P3. Given:
-#     python_class = {'Asha', 'Ravi', 'Meera', 'John', 'Sara'}
-#     sql_class = {'Ravi', 'Kiran', 'Sara', 'Dev'}
+# P3. Given:  
+python_class = {'Asha', 'Ravi', 'Meera', 'John', 'Sara'}
+sql_class = {'Ravi', 'Kiran', 'Sara', 'Dev'}
 #     Print:
 #     - students in BOTH classes
+
+print('student in both classes:',python_class.intersection(sql_class))
 #     - students ONLY in the python class
+print('student only in python class:',python_class.difference(sql_class))
 #     - students in exactly ONE of the classes
+print('students in exactly one of the classes:',python_class.symmetric_difference(sql_class))
 #     - total number of different students
+print('total number of different students:',len(python_class.union(sql_class)))
 #     - True/False: is every sql student also a python student?
+print('is every sql student also a python student:',sql_class.issubset(python_class))
 
 
 # P4. Ask the user for a word. Print:
